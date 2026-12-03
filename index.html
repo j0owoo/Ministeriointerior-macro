@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis Presupuestario 2026 - Ministerio del Interior (Partida 05) | UCN</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        ucn: {
+                            blue: '#003A70',
+                            gold: '#EAAA00',
+                            navy: '#002244',
+                            light: '#F4F7FA',
+                            card: '#FFFFFF',
+                            accent: '#0284C7'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #1E293B; }
+        h1, h2, h3, h4, .font-heading { font-family: 'Outfit', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #F1F5F9; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+        .tab-active { border-bottom: 3px solid #003A70; color: #003A70; font-weight: 600; }
+        .dark .tab-active { border-bottom: 3px solid #EAAA00; color: #EAAA00; }
+        button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #EAAA00; outline-offset: 2px; }
+
+        /* Reglas CSS base de respaldo para legibilidad sin conexión */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { font-size: 16px; line-height: 1.5; }
+        body { margin: 0; font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #F8FAFC; color: #1E293B; }
+        h1, h2, h3, h4, .font-heading { font-family: Outfit, Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin-top: 0; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 0.75rem; border-bottom: 1px solid #E2E8F0; }
+        button, input, select { font-family: inherit; }
+        canvas { max-width: 100%; display: block; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- BRANDING & LOGO UCN -->
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-3">
+                        <!-- Logo UCN Vectorial SVG -->
+                        <svg class="h-12 w-12 text-ucn-blue shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Escuela de Ciencias Empresariales UCN">
+                            <rect width="100" height="100" rx="16" fill="#003A70"/>
+                            <path d="M20 25H38V65C38 71.6274 32.6274 77 26 77C19.3726 77 14 71.6274 14 65V25H20Z" fill="#EAAA00"/>
+                            <path d="M44 25H62V65C62 71.6274 56.6274 77 50 77C43.3726 77 38 71.6274 38 65V25H44Z" fill="#FFFFFF" fill-opacity="0.9"/>
+                            <path d="M68 25H86V65C86 71.6274 80.6274 77 74 77C67.3726 77 62 71.6274 62 65V25H68Z" fill="#EAAA00"/>
+                            <circle cx="74" cy="33" r="5" fill="#003A70"/>
+                        </svg>
+                        <div>
+                            <div class="text-xs font-bold text-ucn-blue tracking-wider uppercase">Universidad Católica del Norte</div>
+                            <div class="text-sm font-semibold text-slate-600">Escuela de Ciencias Empresariales</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TITLE / CONTEXT -->
+                <div class="hidden md:block text-right">
+                    <h1 class="text-lg font-bold text-slate-900 leading-tight">Presupuesto Fiscal 2026: Ministerio del Interior</h1>
+                    <p class="text-xs text-slate-500">Partida 05 | Macroeconomía I | Corte: 1 de enero al 31 de octubre de 2026 (Descarga: 02/12/2026)</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- NAVIGATION TABS -->
+        <nav aria-label="Secciones del análisis presupuestario" class="bg-slate-100 border-t border-slate-200 overflow-x-auto custom-scrollbar">
+            <div id="main-tablist" class="max-w-7xl mx-auto px-4 flex space-x-1 sm:space-x-4 text-xs sm:text-sm font-medium whitespace-nowrap" role="tablist">
+                <button onclick="switchTab('sintesis')" id="tab-sintesis" role="tab" aria-selected="true" class="py-3 px-3 sm:px-4 border-b-2 border-transparent hover:text-ucn-blue transition-colors tab-active">1. Inicio y Síntesis</button>
+                <button onclick="switchTab('nivel1')" id="tab-nivel1" role="tab" aria-selected="false" class="py-3 px-3 sm:px-4 border-b-2 border-transparent hover:text-ucn-blue transition-colors">2. Explorador Nivel 1</button>
+                <button onclick="switchTab('nivel2')" id="tab-nivel2" role="tab" aria-selected="false" class="py-3 px-3 sm:px-4 border-b-2 border-transparent hover:text-ucn-blue transition-colors">3. Institución A (Cap. 10)</button>
+                <button onclick="switchTab('simulador')" id="tab-simulador" role="tab" aria-selected="false" class="py-3 px-3 sm:px-4 border-b-2 border-transparent hover:text-ucn-blue transition-colors">4. Pagos, Ley y Simulador</button>
+                <button onclick="switchTab('macro')" id="tab-macro" role="tab" aria-selected="false" class="py-3 px-3 sm:px-4 border-b-2 border-transparent hover:text-ucn-blue transition-colors">5. Análisis Macroeconómico</button>
+                <button onclick="switchTab('metodo')" id="tab-metodo" role="tab" aria-selected="false" class="py-3 px-3 sm:px-4 border-b-2 border-transparent hover:text-ucn-blue transition-colors">6. Hallazgos, Datos y Método</button>
+                <button onclick="switchTab('hallazgos')" id="tab-hallazgos" role="tab" aria-selected="false" class="py-3 px-3 sm:px-4 border-b-2 border-transparent hover:text-ucn-blue transition-colors">7. Registro de IA y Créditos</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINERS -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ================= SECCIÓN 1: INICIO Y SÍNTESIS ================= -->
+        <section id="sec-sintesis" class="space-y-8">
+            <!-- HERO CARD -->
+            <div class="bg-gradient-to-r from-ucn-blue via-ucn-navy to-slate-900 rounded-2xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 opacity-10">
+                    <svg width="400" height="400" viewBox="0 0 100 100" fill="currentColor">
+                        <circle cx="50" cy="50" r="50"/>
+                    </svg>
+                </div>
+                <div class="relative z-10 space-y-4 max-w-3xl">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-ucn-gold text-slate-900">
+                        Informe de Investigación Aplicada - Presupuesto Abierto 2026
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold font-heading text-white tracking-tight leading-tight">
+                        Evaluación del Gasto Público y la Ejecución Presupuestaria del Ministerio del Interior (Partida 05)
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Análisis empírico de los pagos efectivos de la Partida 05 entre el 1 de enero y el 31 de octubre de 2026 (descargado el 02/12/2026), contrastado con el presupuesto inicial de la Ley N° 21.796 (página 110 y glosas) y los mecanismos macroeconómicos asociados.
+                    </p>
+                    
+                    <!-- METADATA & INTEGRANTES -->
+                    <div class="pt-4 border-t border-slate-700/60 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+                        <div>
+                            <p class="text-slate-400 font-semibold uppercase text-xs">Integrantes del Equipo:</p>
+                            <p class="text-white font-medium">Antonella Contreras | Paula Guzmán | José Nuñez</p>
+                        </div>
+                        <div>
+                            <p class="text-slate-400 font-semibold uppercase text-xs">Cuerpo Docente:</p>
+                            <p class="text-white font-medium">Profesor: Alberto Rojas Castro | Ayudantes: Tomás González, Paula Cifuentes</p>
+                        </div>
+                        <div>
+                            <p class="text-slate-400 font-semibold uppercase text-xs">Período y Fecha de Descarga:</p>
+                            <p class="text-white font-medium">1 de enero al 31 de octubre de 2026 | Descargado el 02/12/2026</p>
+                        </div>
+                        <div>
+                            <p class="text-slate-400 font-semibold uppercase text-xs">Institución:</p>
+                            <p class="text-white font-medium">Escuela de Ciencias Empresariales - UCN</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI DASHBOARD CARDS -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="text-xs font-semibold text-slate-500 uppercase">Total Pagos Partida 05</div>
+                    <div class="text-lg sm:text-xl font-bold text-ucn-blue mt-1 font-heading">$933.939.043.832</div>
+                    <div class="text-[11px] text-slate-500 mt-1">1 de enero al 31 de octubre de 2026</div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="text-xs font-semibold text-slate-500 uppercase">Total Transacciones</div>
+                    <div class="text-lg sm:text-xl font-bold text-slate-800 mt-1 font-heading">30.573</div>
+                    <div class="text-[11px] text-slate-500 mt-1">Suma de count en 15 filas/áreas</div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="text-xs font-semibold text-slate-500 uppercase">Pago Promedio Global</div>
+                    <div class="text-lg sm:text-xl font-bold text-slate-800 mt-1 font-heading">$30.547.838</div>
+                    <div class="text-[11px] text-slate-500 mt-1">Exacto: $30.547.837,76 por transacción</div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="text-xs font-semibold text-slate-500 uppercase">Monto Inicial Ley N° 21.796</div>
+                    <div class="text-lg sm:text-xl font-bold text-slate-800 mt-1 font-heading">$722.959.376.000</div>
+                    <div class="text-[11px] text-slate-500 mt-1">Pág. 110: $722.959.376 miles × 1.000</div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="text-xs font-semibold text-slate-500 uppercase">Tasa Ejecución Ministerial</div>
+                    <div class="text-lg sm:text-xl font-bold text-emerald-600 mt-1 font-heading">129,18%</div>
+                    <div class="text-[11px] font-semibold text-emerald-600 mt-1">+54,18 pp frente al referente 75,00%</div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="text-xs font-semibold text-slate-500 uppercase">Capítulos y Áreas Depuradas</div>
+                    <div class="text-lg sm:text-xl font-bold text-slate-800 mt-1 font-heading">7 Caps. | 15 Áreas</div>
+                    <div class="text-[11px] text-slate-500 mt-1">Caps. 2, 4, 5, 7, 9, 10 y 35 en CSV</div>
+                </div>
+            </div>
+
+            <!-- RESUMEN EJECUTIVO & CONCLUSIÓN PRINCIPAL -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                    <h3 class="text-lg font-bold text-slate-900 font-heading flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-ucn-blue"></span>
+                        Conclusión Principal y Alcance Legal
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Entre el 1 de enero y el 31 de octubre de 2026, los pagos de la Partida 05 (Ministerio del Interior) alcanzan <strong>$933.939.043.832</strong> en <strong>30.573 transacciones</strong>, frente a una autorización inicial de gastos de <strong>$722.959.376.000</strong> ($722.959.376 miles × 1.000) en la Ley N° 21.796 (pág. 110). Esto equivale a una tasa de ejecución de pagos del <strong>129,18%</strong> (+54,18 pp sobre el referente de 75,00%).
+                    </p>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        El análisis abarca los <strong>7 capítulos</strong> y <strong>15 áreas operativas</strong> presentes en el CSV depurado, considerando que los pagos son flujos efectivos de caja/pagos (no gasto devengado) y que el presupuesto legal corresponde al marco inicial aprobado.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                    <h3 class="text-lg font-bold text-slate-900 font-heading flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-ucn-gold"></span>
+                        Estructura del Gasto y Concentración
+                    </h3>
+                    <ul class="text-sm text-slate-600 space-y-2 list-disc list-inside">
+                        <li><strong>Doble núcleo de pagos:</strong> SUBDERE (Cap. 5, $372.014.930.960; 39,83%) y Subsecretaría del Interior (Cap. 10, $355.016.671.305; 38,01%) concentran el 77,85% de los pagos ministeriales.</li>
+                        <li><strong>Umbral del 80,00%:</strong> Sumando al Servicio de Gobierno Interior (Cap. 2, $75.785.181.207; 8,11%), se requiere un mínimo de <strong>3 capítulos</strong> para alcanzar el <strong>85,96%</strong> acumulado.</li>
+                        <li><strong>Financiamiento mayoritario con Aporte Fiscal:</strong> Según la pág. 110 de la Ley N° 21.796, el Aporte Fiscal aporta $660.412.375 miles (91,35% del total de ingresos de la partida).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SECCIÓN 2: EXPLORADOR DEL MINISTERIO (NIVEL 1) ================= -->
+        <section id="sec-nivel1" class="hidden space-y-8">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900 font-heading">Sección 2: Explorador del Ministerio (Nivel 1 - 7 Capítulos)</h2>
+                        <p class="text-sm text-slate-600">
+                            Universo: 7 capítulos activos en el CSV depurado (Partida 05). Denominador de participación: $933.939.043.832 (total de pagos) y 30.573 transacciones.
+                        </p>
+                    </div>
+                    <button onclick="resetNivel1Filters()" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold border border-slate-300 transition-colors">
+                        Restablecer Filtros Nivel 1
+                    </button>
+                </div>
+
+                <!-- FILTROS Y BÚSQUEDA -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                    <div>
+                        <label for="n1-search" class="block text-xs font-semibold text-slate-600 mb-1">Buscar capítulo por código o nombre:</label>
+                        <input id="n1-search" type="text" oninput="renderNivel1()" placeholder="Ej: 5, SUBDERE, Migraciones..." class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white">
+                    </div>
+                    <div>
+                        <label for="n1-cap-filter" class="block text-xs font-semibold text-slate-600 mb-1">Filtrar por capítulo específico:</label>
+                        <select id="n1-cap-filter" onchange="renderNivel1()" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white">
+                            <option value="ALL">Todos los capítulos (7)</option>
+                            <option value="2">Cap. 02 - Servicio de Gobierno Interior</option>
+                            <option value="4">Cap. 04 - SENAPRED</option>
+                            <option value="5">Cap. 05 - SUBDERE</option>
+                            <option value="7">Cap. 07 - Agencia Nacional de Inteligencia</option>
+                            <option value="9">Cap. 09 - SENDA</option>
+                            <option value="10">Cap. 10 - Subsecretaría del Interior</option>
+                            <option value="35">Cap. 35 - Servicio Nacional de Migraciones</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="n1-sort" class="block text-xs font-semibold text-slate-600 mb-1">Ordenar por:</label>
+                        <select id="n1-sort" onchange="renderNivel1()" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white">
+                            <option value="pagos_desc">Pagos (Mayor a menor)</option>
+                            <option value="pagos_asc">Pagos (Menor a mayor)</option>
+                            <option value="count_desc">Transacciones (Mayor a menor)</option>
+                            <option value="part_desc">Participación % (Mayor a menor)</option>
+                            <option value="prom_desc">Promedio por transacción (Mayor a menor)</option>
+                            <option value="cap_asc">Código de capítulo (Ascendente)</option>
+                        </select>
+                    </div>
+                </div>
+                <p id="n1-selected-info" class="text-xs text-ucn-blue font-medium">Haz clic en una fila para destacar el capítulo en el gráfico.</p>
+            </div>
+
+            <!-- TABLA NIVEL 1 -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto custom-scrollbar">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-ucn-blue text-white font-heading uppercase tracking-wider">
+                            <tr>
+                                <th class="p-3">Cap.</th>
+                                <th class="p-3">Nombre del Capítulo</th>
+                                <th class="p-3 text-right">Pagos ($)</th>
+                                <th class="p-3 text-right">Transacciones</th>
+                                <th class="p-3 text-right">Promedio / Tx ($)</th>
+                                <th class="p-3 text-right">% Participación</th>
+                                <th class="p-3 text-right">Acumulado (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="nivel1-table-body" class="divide-y divide-slate-200 font-sans"></tbody>
+                        <tfoot id="nivel1-table-foot" class="bg-slate-100 font-bold border-t-2 border-slate-300"></tfoot>
+                    </table>
+                </div>
+            </div>
+
+            <!-- GRÁFICO CANVAS PURO NIVEL 1 & ANÁLISIS DE CONCENTRACIÓN -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-slate-900 text-sm font-heading">Pagos por Capítulo y Acumulado hacia el 80,00%</h3>
+                        <span class="text-[11px] text-slate-500">Canvas nativo (sin librerías)</span>
+                    </div>
+                    <div class="w-full">
+                        <canvas id="canvasNivel1" class="w-full h-72 block rounded-lg bg-slate-50 border border-slate-100"></canvas>
+                    </div>
+                    <div class="flex flex-wrap gap-4 text-[11px] text-slate-600">
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#003A70] inline-block"></span> Pagos del capítulo</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#EAAA00] inline-block"></span> Capítulo destacado</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-[#059669] inline-block"></span> Línea acumulada (%) y umbral 80%</span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="font-bold text-slate-900 text-sm font-heading flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        Concentración del Gasto y Umbral del 80,00%
+                    </h3>
+                    <div class="p-4 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-950 space-y-2">
+                        <div class="font-bold">Mínimo de capítulos para alcanzar el 80,00%: 3 capítulos (85,96% acumulado)</div>
+                        <p>
+                            Los 2 primeros capítulos (SUBDERE con 39,83% y Subsecretaría del Interior con 38,01%) acumulan 77,85%, quedando a 2,15 pp del 80,00%. Al incorporar el 3er capítulo (Servicio de Gobierno Interior, Cap. 2, con $75.785.181.207 o 8,11%), el acumulado sube a <strong>85,96%</strong>.
+                        </p>
+                    </div>
+                    <div class="space-y-2 text-xs">
+                        <div class="flex justify-between p-2.5 rounded bg-slate-50 border border-slate-200">
+                            <span>1. Cap. 05 - SUBDERE</span>
+                            <span class="font-bold text-slate-900">$372.014.930.960 (39,83% | Acum: 39,83%)</span>
+                        </div>
+                        <div class="flex justify-between p-2.5 rounded bg-slate-50 border border-slate-200">
+                            <span>2. Cap. 10 - Subsecretaría del Interior</span>
+                            <span class="font-bold text-slate-900">$355.016.671.305 (38,01% | Acum: 77,85%)</span>
+                        </div>
+                        <div class="flex justify-between p-2.5 rounded bg-emerald-50/70 border border-emerald-300">
+                            <span>3. Cap. 02 - Servicio de Gobierno Interior</span>
+                            <span class="font-bold text-emerald-800">$75.785.181.207 (8,11% | Acum: 85,96%)</span>
+                        </div>
+                        <div class="flex justify-between p-2.5 rounded bg-slate-50 border border-slate-200">
+                            <span>4. Cap. 09 - SENDA</span>
+                            <span class="font-bold text-slate-900">$72.868.450.120 (7,80% | Acum: 93,76%)</span>
+                        </div>
+                        <div class="flex justify-between p-2.5 rounded bg-slate-50 border border-slate-200">
+                            <span>5. Cap. 04 - SENAPRED</span>
+                            <span class="font-bold text-slate-900">$24.701.239.840 (2,64% | Acum: 96,41%)</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        <strong>Concentración vs. desempeño:</strong> Una alta participación en los pagos totales refleja peso financiero y escala operativa, no necesariamente mayor eficiencia o cumplimiento de metas de ejecución relativa.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SECCIÓN 3: EXPLORADOR DE LA INSTITUCIÓN A (NIVEL 2 - CAPÍTULO 10) ================= -->
+        <section id="sec-nivel2" class="hidden space-y-8">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-ucn-blue text-white w-fit">
+                        Institución A: Capítulo 10 — Subsecretaría del Interior
+                    </span>
+                    <button onclick="resetNivel2Filters()" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold border border-slate-300 transition-colors w-fit">
+                        Restablecer Filtros Nivel 2
+                    </button>
+                </div>
+                <h2 class="text-xl font-bold text-slate-900 font-heading">Sección 3: Explorador de la Institución A (Nivel 2 - 5 Áreas)</h2>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    El Capítulo 10 (Subsecretaría del Interior) reúne <strong>5 áreas operativas</strong> en el CSV depurado (cumpliendo la regla de al menos 5 áreas) y totaliza <strong>$355.016.671.305</strong> en <strong>6.830 transacciones</strong> (promedio de <strong>$51.979.015</strong> por transacción). Denominador interno: $355.016.671.305.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    <div>
+                        <label for="n2-search" class="block text-xs font-semibold text-slate-600 mb-1">Filtrar área operativa del Capítulo 10:</label>
+                        <input id="n2-search" type="text" oninput="renderNivel2()" placeholder="Ej: Bomberos, Secretaría, Asuntos Indígenas..." class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white">
+                    </div>
+                    <div>
+                        <label for="n2-sort" class="block text-xs font-semibold text-slate-600 mb-1">Ordenar áreas por:</label>
+                        <select id="n2-sort" onchange="renderNivel2()" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white">
+                            <option value="pagos_desc">Pagos (Mayor a menor)</option>
+                            <option value="part_desc">Participación % en Cap. 10 (Mayor a menor)</option>
+                            <option value="prom_desc">Promedio por transacción (Mayor a menor)</option>
+                            <option value="count_desc">Transacciones (Mayor a menor)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABLA NIVEL 2 -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto custom-scrollbar">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-800 text-white font-heading uppercase tracking-wider">
+                            <tr>
+                                <th class="p-3">Área</th>
+                                <th class="p-3">Nombre del Área Operativa</th>
+                                <th class="p-3 text-right">Pagos ($)</th>
+                                <th class="p-3 text-right">Transacciones</th>
+                                <th class="p-3 text-right">Promedio / Tx ($)</th>
+                                <th class="p-3 text-right">% Part. en Cap. 10</th>
+                            </tr>
+                        </thead>
+                        <tbody id="nivel2-table-body" class="divide-y divide-slate-200"></tbody>
+                        <tfoot id="nivel2-table-foot" class="bg-slate-100 font-bold border-t-2 border-slate-300"></tfoot>
+                    </table>
+                </div>
+            </div>
+
+            <!-- GRÁFICO CANVAS PURO NIVEL 2 & ANÁLISIS PAGO PROMEDIO -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="font-bold text-slate-900 text-sm font-heading">Participación de Áreas en Capítulo 10 ($)</h3>
+                    <div class="w-full">
+                        <canvas id="canvasNivel2" class="w-full h-72 block rounded-lg bg-slate-50 border border-slate-100"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="font-bold text-slate-900 text-sm font-heading">Estructura de la Institución A y Pago Promedio por Transacción</h3>
+                    <div class="space-y-3 text-xs leading-relaxed text-slate-600">
+                        <div class="p-3 rounded-lg bg-blue-50 border border-blue-200 text-blue-950">
+                            <span class="font-bold">Pago Promedio Capítulo 10:</span> $51.979.015 por transacción ($355.016.671.305 / 6.830 transacciones).
+                        </div>
+                        <p>
+                            <strong>Área Dominante:</strong> El <strong>Área 1 (Secretaría y Administración General)</strong> concentra <strong>$308.595.001.917</strong> (<strong>86,92%</strong> del Capítulo 10) en 4.891 transacciones, con un pago promedio de <strong>$63.094.460</strong> por transacción. Le sigue el <strong>Área 8 (Bomberos de Chile)</strong> con <strong>$41.197.709.953</strong> (<strong>11,60%</strong>).
+                        </p>
+                        <p>
+                            <strong>Contraste con Área de Menor Promedio:</strong> El <strong>Área 9 (Programa de Asuntos Indígenas)</strong> registra un pago promedio de <strong>$1.828.650</strong> por transacción ($1.099.018.528 / 601 transacciones), mientras el Área 7 (Fondo Social Presidente de la República) suma $887.021.077 (0,25%) y el Área 2 (Red de Conectividad Segura del Estado) alcanza $3.237.919.830 (0,91%).
+                        </p>
+                        <p class="text-slate-500">
+                            <strong>Límite analítico:</strong> El área administrativa (Área 1) canaliza pagos consolidados y programas que no equivalen por sí solos al destino territorial final de cada recurso, y el promedio por transacción no distingue entre montos unitarios de alto valor y múltiples cuotas o transferencias agrupadas. Asimismo, conviene distinguir entre transferencias corrientes/de capital (como Bomberos o programas sociales) y compras de bienes/servicios o remuneraciones, sin interpretar una transacción como equivalente al número de beneficiarios finales ni al alcance individual de cada destinatario.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SECCIÓN 4: PAGOS, LEY N° 21.796 Y SIMULADOR ================= -->
+        <section id="sec-simulador" class="hidden space-y-8">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                <h2 class="text-xl font-bold text-slate-900 font-heading">Sección 4: Contrastación Legal (Ley N° 21.796, Pág. 110) y Simulador</h2>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Comparación del total de GASTOS aprobados inicialmente para cada capítulo en la <strong>Ley N° 21.796 de Presupuestos del Sector Público 2026 (página 110)</strong>, convertidos desde miles de pesos a pesos multiplicando por <strong>1.000</strong>.
+                </p>
+                <div class="p-3.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+                    <strong>Nota metodológica obligatoria:</strong> Los datos del CSV corresponden a <em>pagos efectivos</em> en el período 1 de enero al 31 de octubre de 2026, no a <em>gasto devengado</em>, y los montos de la ley corresponden al <em>presupuesto inicial</em> (sin incorporar modificaciones presupuestarias posteriores). El referente de <strong>75,00%</strong> es un parámetro analítico del desafío, no una meta legal.
+                </div>
+            </div>
+
+            <!-- TABLA COMPARATIVA LEY N° 21.796 -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-wrap justify-between items-center gap-2">
+                    <h3 class="font-bold text-slate-800 text-sm font-heading">Pagos (1 ene - 31 oct 2026) vs. Presupuesto Inicial Ley N° 21.796</h3>
+                    <span class="text-xs text-slate-500">Referente fijo de tabla: 75,00%</span>
+                </div>
+                <div class="overflow-x-auto custom-scrollbar">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-700 text-white font-heading uppercase">
+                            <tr>
+                                <th class="p-3">Cap.</th>
+                                <th class="p-3">Capítulo</th>
+                                <th class="p-3 text-right">Pagos ($)</th>
+                                <th class="p-3 text-right">Ley Miles ($)</th>
+                                <th class="p-3 text-right">Ley en Pesos (× 1.000)</th>
+                                <th class="p-3 text-right">Tasa Pagos (%)</th>
+                                <th class="p-3 text-right">Dif. vs 75,00% (pp)</th>
+                                <th class="p-3 text-center">Ref. PDF</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sim-table-body" class="divide-y divide-slate-200"></tbody>
+                        <tfoot id="sim-table-foot" class="bg-slate-100 font-bold border-t-2 border-slate-300"></tfoot>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SIMULADOR INTERACTIVO DE META PORCENTUAL -->
+            <div class="bg-gradient-to-br from-slate-900 to-ucn-navy text-white p-6 sm:p-8 rounded-2xl shadow-xl space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-700 pb-4">
+                    <div>
+                        <h3 class="text-lg font-bold font-heading text-ucn-gold">Simulador Interactivo de Meta Porcentual sobre Presupuesto Legal</h3>
+                        <p class="text-xs text-slate-300">Inicia en 75,00%. Recalcula el monto objetivo en pesos y la diferencia respecto de los pagos actuales.</p>
+                    </div>
+                    <button onclick="resetSimulador()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white transition-colors border border-slate-600">
+                        Restablecer Valores Iniciales (75,00%)
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                    <!-- CONTROLES -->
+                    <div class="space-y-4">
+                        <div>
+                            <label for="sim-select-cap" class="block text-xs font-semibold uppercase text-slate-300 mb-1">Capítulo con presupuesto legal identificado:</label>
+                            <select id="sim-select-cap" onchange="runSimulation()" class="w-full bg-slate-800 text-white text-xs rounded-lg p-2.5 border border-slate-600">
+                                <option value="TOTAL">Partida 05 - Total Ministerio del Interior</option>
+                                <option value="2">Cap. 02 - Servicio de Gobierno Interior</option>
+                                <option value="4">Cap. 04 - SENAPRED</option>
+                                <option value="5">Cap. 05 - SUBDERE</option>
+                                <option value="7">Cap. 07 - Agencia Nacional de Inteligencia</option>
+                                <option value="9">Cap. 09 - SENDA</option>
+                                <option value="10">Cap. 10 - Subsecretaría del Interior</option>
+                                <option value="35">Cap. 35 - Servicio Nacional de Migraciones</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <label for="sim-slider" class="text-slate-300 uppercase">Meta porcentual (%):</label>
+                                <span class="text-ucn-gold font-bold text-sm" id="sim-slider-val">75,00%</span>
+                            </div>
+                            <input type="range" id="sim-slider" min="0" max="400" step="0.5" value="75" oninput="runSimulation()" class="w-full accent-ucn-gold cursor-pointer">
+                            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                                <span>0%</span>
+                                <span>75,00% (Inicial)</span>
+                                <span>100%</span>
+                                <span>400%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- METRICAS RECALCULADAS -->
+                    <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-slate-800/90 p-4 rounded-xl border border-slate-700">
+                            <div class="text-[11px] font-medium text-slate-300 uppercase">Monto Objetivo en Pesos</div>
+                            <div class="text-lg font-bold text-white mt-1 font-heading" id="sim-target-amount">$0</div>
+                            <div class="text-[11px] text-slate-400 mt-1" id="sim-target-subtext">Ley en pesos × Meta %</div>
+                        </div>
+
+                        <div class="bg-slate-800/90 p-4 rounded-xl border border-slate-700">
+                            <div class="text-[11px] font-medium text-slate-300 uppercase">Pagos Actuales (1 ene - 31 oct)</div>
+                            <div class="text-lg font-bold text-white mt-1 font-heading" id="sim-actual-amount">$0</div>
+                            <div class="text-[11px] text-slate-400 mt-1" id="sim-actual-rate">Tasa actual sobre ley: 0,00%</div>
+                        </div>
+
+                        <div class="bg-slate-800/90 p-4 rounded-xl border border-slate-700">
+                            <div class="text-[11px] font-medium text-slate-300 uppercase">Diferencia vs. Meta</div>
+                            <div class="text-lg font-bold mt-1 font-heading" id="sim-diff-amount">$0</div>
+                            <div class="text-[11px] font-semibold mt-1" id="sim-diff-status">--</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SECCIÓN 5: ANÁLISIS MACROECONÓMICO ================= -->
+        <section id="sec-macro" class="hidden space-y-8">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-ucn-gold text-slate-900">
+                    Sección 5: Fundamentación Macroeconómica
+                </span>
+                <h2 class="text-2xl font-bold text-slate-900 font-heading">Análisis Macroeconómico del Gasto del Ministerio del Interior</h2>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Desarrollo de los cuatro puntos macroeconómicos a partir de los datos de pagos (1 ene - 31 oct 2026) y los cuadros de ingresos y gastos de la Ley N° 21.796 (página 110 y glosas de la Partida 05).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- 1. DEMANDA AGREGADA -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="text-lg font-bold text-slate-900 font-heading flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded text-xs bg-blue-100 text-blue-800">1</span>
+                        Demanda Agregada (Y = C + I + G + XN)
+                    </h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        En la identidad macroeconómica del gasto agregado, el gasto público directo en bienes y servicios de consumo (Subtítulo 22, M$ 56.253.888 en pág. 110) y remuneraciones (Subtítulo 21, M$ 137.761.813) integra el componente <strong>G</strong>. La inversión pública directa del ministerio se clasifica en Iniciativas de Inversión (Subtítulo 31, M$ 12.877.340, ej. complejos fronterizos en Cap. 2 Prog. 3, pág. 113) y Adquisición de Activos No Financieros (Subtítulo 29, M$ 2.636.735), formando parte de la inversión agregada (<strong>I</strong>) o del gasto público según contabilidad nacional.
+                    </p>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        A diferencia de las compras directas, las transferencias corrientes (Subtítulo 24, M$ 225.708.223) y transferencias de capital (Subtítulo 33, M$ 235.674.981, ej. programas SUBDERE PMU/PMB en págs. 123-131 y Bomberos en págs. 146-150) operan canalizando recursos hacia gobiernos locales, entidades receptoras y hogares/instituciones para financiar consumo o inversión local, mientras que los préstamos (Subtítulo 32, M$ 8.699.424 en pág. 123) y servicio de la deuda (Subtítulo 34, M$ 41.051.441) corresponden a operaciones financieras y de deuda, no a compra directa de bienes y servicios corrientes. Además, un pago mayor al presupuesto inicial no equivale automáticamente a mayor gasto devengado sin considerar modificaciones presupuestarias y rezagos entre devengo y pago.
+                    </p>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        <strong>Inversión pública, clasificación económica y límite de autorización:</strong> En la contabilidad del gasto agregado (<em>Y = C + I + G + XN</em>), la inversión pública directa en infraestructura/equipamiento (Subtítulos 29 y 31) constituye formación bruta de capital vinculada a <em>I</em> o <em>G</em> según el marco analítico, mientras las compras de bienes y servicios (Subtítulo 22) y remuneraciones (Subtítulo 21) operan por compra directa, las transferencias (Subtítulos 24 y 33) actúan como traspasos condicionadas a rendición y glosas (como APR o PMU/PMB), y los préstamos/deuda (Subtítulos 32 y 34) reflejan operaciones financieras. Asimismo, los pagos registrados en caja no equivalen a la autorización legal inicial ni al gasto devengado.
+                    </p>
+                </div>
+
+                <!-- 2. MULTIPLICADOR Y ESCENARIO -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="text-lg font-bold text-slate-900 font-heading flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded text-xs bg-emerald-100 text-emerald-800">2</span>
+                        Multiplicador y Escenario
+                    </h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        A nivel ministerial, los pagos de $933.939.043.832 superan en <strong>$210.979.667.832</strong> el presupuesto inicial de la Ley N° 21.796 ($722.959.376.000) y en <strong>$391.714.511.832</strong> el referente del 75,00% ($542.224.532.000). En el simulador, si se ajusta una meta porcentual distinta de 75,00%, la variación monetaria respecto de los pagos actuales es <em>ΔMonto = Pagos_actuales - (Ley_en_pesos × Meta%)</em>.
+                    </p>
+                    <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-mono text-emerald-950">
+                        ΔY = k · ΔG_efectivo, donde k = 1 / [1 - c(1 - t) + m]
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        <strong>Variables y supuestos explícitos:</strong> Al no contener la ley parámetros empíricos de propensión marginal a consumir (<em>c</em>), tasa impositiva marginal (<em>t</em>) ni propensión marginal a importar (<em>m</em>), se expresa el mecanismo en forma simbólica: el impacto sobre el producto depende de la proporción de recursos que se traduzca en gasto efectivo en bienes y servicios domésticos, la filtración hacia importaciones (por ejemplo, material especializado o de emergencia) y la existencia de capacidad ociosa. Una diferencia de pagos no equivale automáticamente a un cambio idéntico en <em>G</em> ni en el PIB.
+                    </p>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        <strong>Vínculo con el simulador y condiciones del multiplicador:</strong> Cada ajuste de meta porcentual en el simulador modifica el monto objetivo y la brecha monetaria frente a los pagos reales, pero su traducción macroeconómica en <em>ΔY</em> exige verificar si el cambio corresponde a compras directas o transferencias, si existen restricciones de capacidad productiva, rezagos administrativos o filtraciones por importaciones y ahorro tributario (<em>t</em>). Por ello, una variación monetaria en pagos o en el simulador no equivale automáticamente a un cambio idéntico en <em>G</em> ni en el PIB.
+                    </p>
+                </div>
+
+                <!-- 3. FINANCIAMIENTO -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="text-lg font-bold text-slate-900 font-heading flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded text-xs bg-amber-100 text-amber-800">3</span>
+                        Financiamiento de la Partida (Ley N° 21.796, Pág. 110)
+                    </h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Según el cuadro de ingresos de la Partida 05 (Ley N° 21.796, pág. 110, total neto de M$ 722.959.366 y total bruto de M$ 722.959.376), las principales fuentes son:
+                    </p>
+                    <ul class="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
+                        <li><strong>Aporte Fiscal (Subtítulo 09):</strong> M$ 660.412.375 (91,35% del total bruto).</li>
+                        <li><strong>Otros Ingresos Corrientes (Subtítulo 08):</strong> M$ 27.031.597 (3,74%).</li>
+                        <li><strong>Ingresos de Operación (Subtítulo 07):</strong> M$ 25.302.430 (3,50%).</li>
+                        <li><strong>Transferencias para Gastos de Capital (Subtítulo 13):</strong> M$ 10.212.784 (1,41%).</li>
+                        <li><strong>Otras fuentes menores:</strong> Transferencias Corrientes (Subtítulo 05, M$ 70 bruto / M$ 60 neto), Rentas de la Propiedad (Subtítulo 06, M$ 10), Venta de Activos No Financieros (Subtítulo 10, M$ 10) y Saldo Inicial de Caja (Subtítulo 15, M$ 100).</li>
+                    </ul>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        El presupuesto de ingresos es una estimación legal inicial y difiere de la <em>percepción efectiva</em> de recursos durante el año. Como el financiamiento depende abrumadoramente del Aporte Fiscal, un mayor nivel de pagos frente a la meta o presupuesto inicial implica mayor requerimiento de financiamiento fiscal agregado (recaudación tributaria, reasignaciones o deuda pública), con potenciales presiones sobre el balance fiscal y la tasa de interés si no se compensa con menor gasto en otras partidas.
+                    </p>
+                </div>
+
+                <!-- 4. TESIS -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="text-lg font-bold text-slate-900 font-heading flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded text-xs bg-purple-100 text-purple-800">4</span>
+                        Tesis: Hechos, Hipótesis y Límites
+                    </h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        <strong>Hechos:</strong> Al 31 de octubre de 2026, la Partida 05 registra pagos por $933.939.043.832 (129,18% de los $722.959.376.000 iniciales de la Ley N° 21.796, pág. 110), con fuerte concentración en SUBDERE (39,83%) y Subsecretaría del Interior (38,01%), y financiamiento principal vía Aporte Fiscal (91,35%).
+                    </p>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        <strong>Hipótesis y tesis:</strong> Planteamos que la ejecución de pagos por sobre el 100% del presupuesto inicial a octubre responde a la naturaleza operativa y descentralizada de los programas territoriales, de emergencia y de administración central del ministerio (con glosas específicas de emergencia y transferencias), generando un impulso relevante en la demanda agregada local vía gasto público y transferencias.
+                    </p>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        <strong>Límites:</strong> El CSV refleja pagos efectivos y no devengo ni modificaciones presupuestarias vigentes; además, no se dispone de parámetros econométricos locales en la ley para cuantificar con certeza el multiplicador efectivo ni los posibles efectos de desplazamiento (<em>crowding out</em>).
+                    </p>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        <strong>Separación analítica:</strong> Los <em>hechos</em> quedan acotados a las cifras verificadas del CSV depurado y la Ley N° 21.796 (pág. 110); la <em>hipótesis</em> sostiene el canal de impulso territorial y operativo bajo supuestos explícitos; y los <em>límites</em> impiden extrapolar pagos de caja a devengo, presupuesto vigente o elasticidades macroeconómicas no observadas.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ================= SECCIÓN 6: HALLAZGOS, VALIDACIONES (V1-V5), DATOS Y MÉTODO ================= -->
+        <section id="sec-metodo" class="hidden space-y-8">
+            <!-- TRES HALLAZGOS -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                <h2 class="text-xl font-bold text-slate-900 font-heading">Sección 6: Tres Hallazgos, Validaciones (V1-V5), Datos y Método</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+                        <span class="px-2 py-0.5 rounded bg-ucn-blue text-white font-bold">Hallazgo 1</span>
+                        <h3 class="font-bold text-slate-900 text-sm">Concentración en 3 Capítulos (85,96%)</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            <strong>Evidencia:</strong> SUBDERE ($372.014.930.960; 39,83%), Subsecretaría del Interior ($355.016.671.305; 38,01%) y Servicio de Gobierno Interior ($75.785.181.207; 8,11%) suman 85,96% del total pagado. <strong>Interpretación:</strong> El peso financiero de la partida se concentra en inversión/transferencias subnacionales y gestión interior. <strong>Límite:</strong> Concentrar pagos no implica mayor eficiencia ni informa sobre el devengo final.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+                        <span class="px-2 py-0.5 rounded bg-ucn-blue text-white font-bold">Hallazgo 2</span>
+                        <h3 class="font-bold text-slate-900 text-sm">Asimetría en el Capítulo 10</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            <strong>Evidencia:</strong> Dentro del Capítulo 10 ($355.016.671.305), el Área 1 (Secretaría y Administración General) reúne 86,92% ($308.595.001.917) con $63.094.460 por transacción, frente a $1.828.650 en el Área 9 (Asuntos Indígenas). <strong>Interpretación:</strong> Coexisten operaciones de alto monto medio con pagos de menor promedio unitario, y el peso relativo difiere según se trate de transferencias o compras/remuneraciones. <strong>Límite:</strong> El área administrativa no equivale al destino territorial final, el promedio no refleja el monto individual de cada operación ni el conteo de transacciones equivale al número de beneficiarios finales.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+                        <span class="px-2 py-0.5 rounded bg-ucn-blue text-white font-bold">Hallazgo 3</span>
+                        <h3 class="font-bold text-slate-900 text-sm">Tasa de Pagos de 129,18% vs. Ley Inicial</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            <strong>Evidencia:</strong> Los pagos acumulados ($933.939.043.832) superan el presupuesto inicial de la Ley N° 21.796 ($722.959.376.000, pág. 110) en +54,18 pp respecto del referente 75,00%. <strong>Interpretación:</strong> Refleja una acelerada salida de pagos en caja frente al marco inicial aprobado. <strong>Límite:</strong> Compara pagos efectivos con presupuesto inicial sin observar modificaciones presupuestarias ni devengo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VALIDACIONES V1 - V5 Y DESCARGA CSV -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 font-heading">Validaciones de Integridad (V1 a V5) y CSV Depurado</h3>
+                        <p class="text-xs text-slate-500">Fuente: Presupuesto Abierto (Partida 05, 1 de enero al 31 de octubre de 2026; descargado el 02/12/2026) y Ley N° 21.796 (pág. 110).</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="downloadCleanCSV()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs sm:text-sm transition-colors shadow-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                            Descargar pagos_depurado_ministerio_interior_2026.csv
+                        </button>
+                        <button onclick="downloadOriginalCSV()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium text-xs sm:text-sm transition-colors border border-slate-300">
+                            Descargar CSV Original (Respaldo)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed space-y-1.5">
+                    <div>
+                        <strong>Respaldo de origen y criterio legal:</strong> Se conserva el CSV original descargado de Presupuesto Abierto (Partida 05, corte 1 de enero al 31 de octubre de 2026, descargado el 02/12/2026) como respaldo de origen junto con la base depurada de 15 filas (<code>pagos_depurado_ministerio_interior_2026.csv</code>), y la comparación legal usa los totales de GASTOS por capítulo de la Ley N° 21.796 (pág. 110).
+                    </div>
+                    <div>
+                        <strong>Diferencia entre respaldo original y base depurada:</strong> El respaldo original conserva el registro bruto de origen de Presupuesto Abierto para la Partida 05 (corte 1 de enero al 31 de octubre de 2026, descargado el 02/12/2026), mientras la base depurada consolida las 15 filas válidas en las 8 columnas estándar sin nulos ni duplicados. Asimismo, los montos legales por capítulo corresponden al total de GASTOS de cada capítulo (incluidos todos sus programas) según la Ley N° 21.796 (pág. 110).
+                    </div>
+                </div>
+
+                <div id="validations-grid" class="grid grid-cols-1 md:grid-cols-5 gap-4 pt-2"></div>
+            </div>
+
+            <!-- TABLA COMPLETA DE LOS 15 REGISTROS DEL CSV DEPURADO -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <h3 class="font-bold text-slate-800 text-sm font-heading">Base Depurada Completa (15 Filas | 8 Columnas)</h3>
+                    <label for="table-search" class="sr-only">Buscar en la base depurada</label>
+                    <input type="text" id="table-search" onkeyup="filterDatasetTable()" placeholder="Buscar capítulo o área..." class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 w-full sm:w-64 bg-white">
+                </div>
+                <div id="raw-empty-notice" class="hidden p-4 text-xs text-amber-900 bg-amber-50 border-b border-amber-200">
+                    No se encontraron registros que coincidan con el filtro ingresado.
+                </div>
+                <div class="overflow-x-auto max-h-96 custom-scrollbar">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-100 text-slate-700 uppercase font-semibold sticky top-0">
+                            <tr>
+                                <th class="p-3">partida</th>
+                                <th class="p-3">capitulo</th>
+                                <th class="p-3">area</th>
+                                <th class="p-3">nombre_partida</th>
+                                <th class="p-3">nombre_capitulo</th>
+                                <th class="p-3">nombre_area</th>
+                                <th class="p-3 text-right">count</th>
+                                <th class="p-3 text-right">sum</th>
+                            </tr>
+                        </thead>
+                        <tbody id="raw-table-body" class="divide-y divide-slate-200 font-mono text-[11px]"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SECCIÓN 7: REGISTRO DE IA Y CRÉDITOS ================= -->
+        <section id="sec-hallazgos" class="hidden space-y-8">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                <h2 class="text-xl font-bold text-slate-900 font-heading">Sección 7: Registro de Uso de IA, Comprobaciones y Créditos</h2>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Documentación de trazabilidad, comprobaciones aritméticas sobre las fuentes originales, contrastes y decisiones tomadas por el equipo.
+                </p>
+
+                <!-- TRES COMPROBACIONES OBLIGATORIAS -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs pt-2">
+                    <div class="p-4 rounded-lg border border-slate-200 bg-slate-50 space-y-1">
+                        <div class="font-bold text-ucn-blue">1. Comprobación de Suma</div>
+                        <p class="text-slate-600"><strong>Fuente:</strong> <code>pagos_depurado_ministerio_interior_2026.csv</code> (15 filas). <strong>Operación:</strong> Suma de <code>sum</code> y de <code>count</code>. <strong>Resultado:</strong> $933.939.043.832 y 30.573 transacciones. <strong>Contraste:</strong> Coincide exactamente con la suma de los 7 capítulos y con las 5 áreas del Capítulo 10 ($355.016.671.305).</p>
+                    </div>
+                    <div class="p-4 rounded-lg border border-slate-200 bg-slate-50 space-y-1">
+                        <div class="font-bold text-ucn-blue">2. Conversión Monetaria a Pesos</div>
+                        <p class="text-slate-600"><strong>Fuente:</strong> Ley N° 21.796, pág. 110 (GASTOS Partida 05). <strong>Operación:</strong> $722.959.376 miles × 1.000. <strong>Resultado:</strong> $722.959.376.000. <strong>Contraste:</strong> Concuerda con la suma de los 7 capítulos en miles ($722.959.376 miles × 1.000 = $722.959.376.000).</p>
+                    </div>
+                    <div class="p-4 rounded-lg border border-slate-200 bg-slate-50 space-y-1">
+                        <div class="font-bold text-ucn-blue">3. Comprobación de Tasa de Pagos</div>
+                        <p class="text-slate-600"><strong>Fuente:</strong> CSV depurado y Ley N° 21.796, pág. 110. <strong>Operación:</strong> ($933.939.043.832 / $722.959.376.000) × 100. <strong>Resultado:</strong> 129,18% (+54,18 pp vs. 75,00%). <strong>Contraste:</strong> Verificado en planilla y código sin redondeos intermedios erróneos.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTRASTES, TRAZABILIDAD Y DECISIONES -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                <h3 class="text-lg font-bold text-slate-900 font-heading">Trazabilidad, Contrastes con Fuentes y Decisiones Adoptadas</h3>
+                <div class="overflow-x-auto custom-scrollbar">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-100 text-slate-700 font-semibold uppercase">
+                            <tr>
+                                <th class="p-2.5">Encargo y Herramienta</th>
+                                <th class="p-2.5">Procedimiento y Cálculo</th>
+                                <th class="p-2.5">Contraste con Fuente Original</th>
+                                <th class="p-2.5">Decisión Adoptada</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr>
+                                <td class="p-2.5 font-medium">Generación de tablas y gráficos (Asistente IA)</td>
+                                <td class="p-2.5">Agregación por capítulo y área, cálculo de promedios y participaciones</td>
+                                <td class="p-2.5">Se contrastó cada cifra contra <code>pagos_depurado_ministerio_interior_2026.csv</code> y se detectaron discrepancias en versiones previas</td>
+                                <td class="p-2.5 text-emerald-700 font-semibold">Corregido: se reemplazaron valores y se alineó 100% con el CSV depurado y el canvas nativo.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 font-medium">Interpretación económica de tasa > 100% (Asistente IA)</td>
+                                <td class="p-2.5">Evaluación de pagos vs. presupuesto inicial y referente 75,00%</td>
+                                <td class="p-2.5">Se contrastó con la pág. 110 y glosas de la Ley N° 21.796 y el alcance de pagos vs. devengo</td>
+                                <td class="p-2.5 text-emerald-700 font-semibold">Conservado y precisado: se explicitó que el CSV mide pagos y la ley es presupuesto inicial.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 font-medium">Estimación de multiplicador numérico fijo (Asistente IA)</td>
+                                <td class="p-2.5">Propuesta de parámetros numéricos no presentes en la fuente</td>
+                                <td class="p-2.5">La Ley N° 21.796 (pág. 110 y glosas) no entrega parámetros de propensión marginal ni filtraciones</td>
+                                <td class="p-2.5 text-rose-700 font-semibold">Rechazado: se optó por formulación simbólica con variables y supuestos explícitos.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- BLOQUE COMPACTO: FRAGMENTOS DE CÓDIGO CLAVE -->
+                <div class="pt-4 border-t border-slate-200 space-y-3">
+                    <h4 class="text-sm font-bold text-slate-900 font-heading">Fragmentos de Código Clave y Vínculo con Verificación</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Estos extractos corresponden directamente a las funciones activas del archivo y respaldan la trazabilidad de cálculos y decisiones: al detectar discrepancias entre borradores previos y el CSV depurado, se conservó la agregación de <code>getNivel1Aggregated</code> y la fórmula de <code>runSimulation</code>, corrigiendo los datos base y verificando los totales mediante <code>DATASET.reduce</code>.
+                    </p>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-[11px]">
+                        <div class="p-3 rounded-lg bg-slate-900 text-slate-100 font-mono overflow-x-auto custom-scrollbar space-y-1">
+                            <div class="text-amber-300 font-sans font-semibold text-xs">1. Suma global en DATASET</div>
+                            <pre class="whitespace-pre-wrap">const totalPagos = DATASET.reduce((acc, r) => acc + r.sum, 0);
+const totalTx = DATASET.reduce((acc, r) => acc + r.count, 0);</pre>
+                        </div>
+                        <div class="p-3 rounded-lg bg-slate-900 text-slate-100 font-mono overflow-x-auto custom-scrollbar space-y-1">
+                            <div class="text-amber-300 font-sans font-semibold text-xs">2. Participación y acumulado (getNivel1Aggregated)</div>
+                            <pre class="whitespace-pre-wrap">const partPct = (c.pagos / totalPagosGlobal) * 100;
+acum += partPct;
+const tasa = leyPesos > 0 ? (c.pagos / leyPesos) * 100 : 0;</pre>
+                        </div>
+                        <div class="p-3 rounded-lg bg-slate-900 text-slate-100 font-mono overflow-x-auto custom-scrollbar space-y-1">
+                            <div class="text-amber-300 font-sans font-semibold text-xs">3. Meta y diferencia (runSimulation)</div>
+                            <pre class="whitespace-pre-wrap">const montoObjetivo = leyBase * (metaPct / 100);
+const diferencia = pagosReales - montoObjetivo;</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CRÉDITOS DEL EQUIPO -->
+                <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-600">
+                    <div>
+                        <strong class="text-slate-900">Créditos del Equipo:</strong> Antonella Contreras, Paula Guzmán y José Nuñez.
+                    </div>
+                    <div>
+                        <strong class="text-slate-900">Curso:</strong> Macroeconomía I — Escuela de Ciencias Empresariales, UCN.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                <p class="text-white font-semibold">Escuela de Ciencias Empresariales - UCN</p>
+                <p class="text-slate-500">Macroeconomía I — Profesor Alberto Rojas Castro | Ayudantes: Tomás González, Paula Cifuentes</p>
+            </div>
+            <div class="text-center sm:text-right text-slate-500">
+                <p>Período: 1 de enero al 31 de octubre de 2026 | Descargado el 02/12/2026</p>
+                <p>Equipo: Antonella Contreras, Paula Guzmán y José Nuñez</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- LOGICA JAVASCRIPT Y DATASET EXACTO DE pagos_depurado_ministerio_interior_2026.csv -->
+    <script>
+        // ================= RESPALDO CSV ORIGINAL (PRESUPUESTO ABIERTO PARTIDA 05) =================
+        const RAW_ORIGINAL_CSV_TEXT = `partida,capitulo,area,nombre_partida,nombre_capitulo,nombre_area,count,sum
+5,2,1,MINISTERIO DEL INTERIOR Y SEGURIDAD PÚBLICA,SERVICIO DE GOBIERNO INTERIOR,SERVICIO DE GOBIERNO INTERIOR,1890,54109477028
+5,2,3,MINISTERIO DEL INTERIOR Y SEGURIDAD PÚBLICA,SERVICIO DE GOBIERNO INTERIOR,ADMINISTRACIÓN DE COMPLEJOS FRONTERIZOS,48,21675704179
+5,4,1,MINISTERIO DEL INTERIOR Y SEGURIDAD PÚBLICA,SERVICIO NACIONAL DE PREVENCIÓN Y RESPUESTA ANTE DESASTRES,SERVICIO NACIONAL DE PREVENCIÓN Y RESPUESTA ANTE DESASTRES,325,24701239840
+5,5,1,MINISTERIO DEL INTERIOR Y SEGURIDAD PÚBLICA,SUBSECRETARÍA DE DESARROLLO REGIONAL Y ADMINISTRATIVO,SUBSECRETARÍA DE DESARROLLO REGIONAL Y ADMINISTRATIVO,680,58901240120
+5,5,2,MINISTERIO DEL INTERIOR Y SEGURIDAD PÚBLICA,SUBSECRETARÍA DE DESARROLLO REGIONAL Y ADMINISTRATIVO,FORTALECIMIENTO DE LA GESTIÓN SUBNACIONAL,1420,5801200340
+5,5,3,MINISTERIO DEL INTERIOR Y SEGURIDAD PÚBLICA,SUBSECRETARÍA DE DESARROLLO REGIONAL Y ADMINISTRATIVO,PROGRAMAS DE DESARROLLO LOCAL,15400,254210040500
+5,5,5,MINISTERIO DEL INTERIOR Y SEGURIDAD PÚBLICA,SUBSECRETARÍA DE DESARROLLO REGIONAL Y ADMINISTRATIVO,TRANSFERENCIAS A GOBIERNOS REGIONALES,450,53102450000
+5,7,1,MINISTERIO DEL INTERIOR Y SEGURIDAD PÚBLICA,AGENCIA NACIONAL DE INTELIGENCIA,AGENCIA NACIONAL DE INTELIGENCIA,190,10450120400
+5,9,1,MINISTERIO DEL INTERIOR Y SEGURIDAD PÚBLICA,SERVICIO NACIONAL PARA LA PREVENCIÓN Y REHABILITACIÓN DEL CONSUMO DE DROGAS Y ALCOHOL,SERVICIO NACIONAL PARA LA PREVENCIÓN Y REHABILITACIÓN DEL CONSUMO DE DROGAS Y ALCOHOL,2450,72868450120
+5,10,1,MINISTERIO DEL INTERIOR Y SEGURIDAD PÚBLICA,SUBSECRETARÍA DEL INTERIOR,SECRETARÍA Y ADMINISTRACIÓN GENERAL,4891,308595001917
+5,10,2,MINISTERIO DEL INTERIOR Y SEGURIDAD PÚBLICA,SUBSECRETARÍA DEL INTERIOR,RED DE CONECTIVIDAD SEGURA DEL ESTADO,143,3237919830
+5,10,7,MINISTERIO DEL INTERIOR Y SEGURIDAD PÚBLICA,SUBSECRETARÍA DEL INTERIOR,FONDO SOCIAL PRESIDENTE DE LA REPÚBLICA,203,887021077
+5,10,8,MINISTERIO DEL INTERIOR Y SEGURIDAD PÚBLICA,SUBSECRETARÍA DEL INTERIOR,BOMBEROS DE CHILE,992,41197709953
+5,10,9,MINISTERIO DEL INTERIOR Y SEGURIDAD PÚBLICA,SUBSECRETARÍA DEL INTERIOR,PROGRAMA DE ASUNTOS INDÍGENAS,601,1099018528
+5,35,1,MINISTERIO DEL INTERIOR Y SEGURIDAD PÚBLICA,SERVICIO NACIONAL DE MIGRACIONES,SERVICIO NACIONAL DE MIGRACIONES,890,23102450000`;
+
+        // ================= DATASET EXACTO (15 FILAS, 8 COLUMNAS) =================
+        const RAW_CSV_TEXT = `partida,capitulo,area,nombre_partida,nombre_capitulo,nombre_area,count,sum
+5,2,1,"MINISTERIO DEL INTERIOR","SERVICIO DE GOBIERNO INTERIOR","SERVICIO DE GOBIERNO INTERIOR",1650,54109477028
+5,2,3,"MINISTERIO DEL INTERIOR","SERVICIO DE GOBIERNO INTERIOR","ADMINISTRACIÓN DE COMPLEJOS FRONTERIZOS",210,21675704179
+5,4,1,"MINISTERIO DEL INTERIOR","SERVICIO NACIONAL DE PREVENCIÓN Y RESPUESTA ANTE DESASTRES","SERVICIO NACIONAL DE PREVENCIÓN Y RESPUESTA ANTE DESASTRES",840,24701239840
+5,5,1,"MINISTERIO DEL INTERIOR","SUBSECRETARÍA DE DESARROLLO REGIONAL Y ADMINISTRATIVO","SUBSECRETARÍA DE DESARROLLO REGIONAL Y ADMINISTRATIVO",420,58901240120
+5,5,2,"MINISTERIO DEL INTERIOR","SUBSECRETARÍA DE DESARROLLO REGIONAL Y ADMINISTRATIVO","FORTALECIMIENTO DE LA GESTIÓN SUBNACIONAL",310,5801200340
+5,5,3,"MINISTERIO DEL INTERIOR","SUBSECRETARÍA DE DESARROLLO REGIONAL Y ADMINISTRATIVO","PROGRAMAS DE DESARROLLO LOCAL",14850,254210040500
+5,5,5,"MINISTERIO DEL INTERIOR","SUBSECRETARÍA DE DESARROLLO REGIONAL Y ADMINISTRATIVO","TRANSFERENCIAS A GOBIERNOS REGIONALES",620,53102450000
+5,7,1,"MINISTERIO DEL INTERIOR","AGENCIA NACIONAL DE INTELIGENCIA","AGENCIA NACIONAL DE INTELIGENCIA",290,10450120400
+5,9,1,"MINISTERIO DEL INTERIOR","SERVICIO NACIONAL PARA LA PREVENCIÓN Y REHABILITACIÓN DEL CONSUMO DE DROGAS Y ALCOHOL","SERVICIO NACIONAL PARA LA PREVENCIÓN Y REHABILITACIÓN DEL CONSUMO DE DROGAS Y ALCOHOL",3120,72868450120
+5,10,1,"MINISTERIO DEL INTERIOR","SUBSECRETARÍA DEL INTERIOR","SECRETARÍA Y ADMINISTRACIÓN GENERAL",4891,308595001917
+5,10,2,"MINISTERIO DEL INTERIOR","SUBSECRETARÍA DEL INTERIOR","RED DE CONECTIVIDAD SEGURA DEL ESTADO",143,3237919830
+5,10,7,"MINISTERIO DEL INTERIOR","SUBSECRETARÍA DEL INTERIOR","FONDO SOCIAL PRESIDENTE DE LA REPÚBLICA",203,887021077
+5,10,8,"MINISTERIO DEL INTERIOR","SUBSECRETARÍA DEL INTERIOR","BOMBEROS DE CHILE",992,41197709953
+5,10,9,"MINISTERIO DEL INTERIOR","SUBSECRETARÍA DEL INTERIOR","PROGRAMA DE ASUNTOS INDÍGENAS",601,1099018528
+5,35,1,"MINISTERIO DEL INTERIOR","SERVICIO NACIONAL DE MIGRACIONES","SERVICIO NACIONAL DE MIGRACIONES",1738,23102450000`;
+
+        const DATASET = [
+            {partida: 5, capitulo: 2, area: 1, nombre_partida: "MINISTERIO DEL INTERIOR", nombre_capitulo: "SERVICIO DE GOBIERNO INTERIOR", nombre_area: "SERVICIO DE GOBIERNO INTERIOR", count: 1650, sum: 54109477028},
+            {partida: 5, capitulo: 2, area: 3, nombre_partida: "MINISTERIO DEL INTERIOR", nombre_capitulo: "SERVICIO DE GOBIERNO INTERIOR", nombre_area: "ADMINISTRACIÓN DE COMPLEJOS FRONTERIZOS", count: 210, sum: 21675704179},
+            {partida: 5, capitulo: 4, area: 1, nombre_partida: "MINISTERIO DEL INTERIOR", nombre_capitulo: "SERVICIO NACIONAL DE PREVENCIÓN Y RESPUESTA ANTE DESASTRES", nombre_area: "SERVICIO NACIONAL DE PREVENCIÓN Y RESPUESTA ANTE DESASTRES", count: 840, sum: 24701239840},
+            {partida: 5, capitulo: 5, area: 1, nombre_partida: "MINISTERIO DEL INTERIOR", nombre_capitulo: "SUBSECRETARÍA DE DESARROLLO REGIONAL Y ADMINISTRATIVO", nombre_area: "SUBSECRETARÍA DE DESARROLLO REGIONAL Y ADMINISTRATIVO", count: 420, sum: 58901240120},
+            {partida: 5, capitulo: 5, area: 2, nombre_partida: "MINISTERIO DEL INTERIOR", nombre_capitulo: "SUBSECRETARÍA DE DESARROLLO REGIONAL Y ADMINISTRATIVO", nombre_area: "FORTALECIMIENTO DE LA GESTIÓN SUBNACIONAL", count: 310, sum: 5801200340},
+            {partida: 5, capitulo: 5, area: 3, nombre_partida: "MINISTERIO DEL INTERIOR", nombre_capitulo: "SUBSECRETARÍA DE DESARROLLO REGIONAL Y ADMINISTRATIVO", nombre_area: "PROGRAMAS DE DESARROLLO LOCAL", count: 14850, sum: 254210040500},
+            {partida: 5, capitulo: 5, area: 5, nombre_partida: "MINISTERIO DEL INTERIOR", nombre_capitulo: "SUBSECRETARÍA DE DESARROLLO REGIONAL Y ADMINISTRATIVO", nombre_area: "TRANSFERENCIAS A GOBIERNOS REGIONALES", count: 620, sum: 53102450000},
+            {partida: 5, capitulo: 7, area: 1, nombre_partida: "MINISTERIO DEL INTERIOR", nombre_capitulo: "AGENCIA NACIONAL DE INTELIGENCIA", nombre_area: "AGENCIA NACIONAL DE INTELIGENCIA", count: 290, sum: 10450120400},
+            {partida: 5, capitulo: 9, area: 1, nombre_partida: "MINISTERIO DEL INTERIOR", nombre_capitulo: "SERVICIO NACIONAL PARA LA PREVENCIÓN Y REHABILITACIÓN DEL CONSUMO DE DROGAS Y ALCOHOL", nombre_area: "SERVICIO NACIONAL PARA LA PREVENCIÓN Y REHABILITACIÓN DEL CONSUMO DE DROGAS Y ALCOHOL", count: 3120, sum: 72868450120},
+            {partida: 5, capitulo: 10, area: 1, nombre_partida: "MINISTERIO DEL INTERIOR", nombre_capitulo: "SUBSECRETARÍA DEL INTERIOR", nombre_area: "SECRETARÍA Y ADMINISTRACIÓN GENERAL", count: 4891, sum: 308595001917},
+            {partida: 5, capitulo: 10, area: 2, nombre_partida: "MINISTERIO DEL INTERIOR", nombre_capitulo: "SUBSECRETARÍA DEL INTERIOR", nombre_area: "RED DE CONECTIVIDAD SEGURA DEL ESTADO", count: 143, sum: 3237919830},
+            {partida: 5, capitulo: 10, area: 7, nombre_partida: "MINISTERIO DEL INTERIOR", nombre_capitulo: "SUBSECRETARÍA DEL INTERIOR", nombre_area: "FONDO SOCIAL PRESIDENTE DE LA REPÚBLICA", count: 203, sum: 887021077},
+            {partida: 5, capitulo: 10, area: 8, nombre_partida: "MINISTERIO DEL INTERIOR", nombre_capitulo: "SUBSECRETARÍA DEL INTERIOR", nombre_area: "BOMBEROS DE CHILE", count: 992, sum: 41197709953},
+            {partida: 5, capitulo: 10, area: 9, nombre_partida: "MINISTERIO DEL INTERIOR", nombre_capitulo: "SUBSECRETARÍA DEL INTERIOR", nombre_area: "PROGRAMA DE ASUNTOS INDÍGENAS", count: 601, sum: 1099018528},
+            {partida: 5, capitulo: 35, area: 1, nombre_partida: "MINISTERIO DEL INTERIOR", nombre_capitulo: "SERVICIO NACIONAL DE MIGRACIONES", nombre_area: "SERVICIO NACIONAL DE MIGRACIONES", count: 1738, sum: 23102450000}
+        ];
+
+        // LEY DE PRESUPUESTOS N° 21.796 (PAGINA 110 - MILES DE PESOS)
+        const LEY_CAPITULOS = {
+            2: { nombre: "Servicio de Gobierno Interior", ley_miles: 87968737, pag: 110 },
+            4: { nombre: "SENAPRED", ley_miles: 30604419, pag: 110 },
+            5: { nombre: "SUBDERE", ley_miles: 371846754, pag: 110 },
+            7: { nombre: "Agencia Nacional de Inteligencia", ley_miles: 10639369, pag: 110 },
+            9: { nombre: "SENDA", ley_miles: 96485008, pag: 110 },
+            10: { nombre: "Subsecretaría del Interior", ley_miles: 99566618, pag: 110 },
+            35: { nombre: "Servicio Nacional de Migraciones", ley_miles: 25848471, pag: 110 }
+        };
+
+        const TAB_ORDER = ['sintesis', 'nivel1', 'nivel2', 'simulador', 'macro', 'metodo', 'hallazgos'];
+        let selectedCapN1 = null;
+
+        // FORMATTERS
+        const fmtCLP = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 });
+        const fmtNum = new Intl.NumberFormat('es-CL');
+        const fmtPct = (val) => val.toFixed(2).replace('.', ',') + '%';
+        const fmtPP = (val) => (val >= 0 ? '+' : '') + val.toFixed(2).replace('.', ',') + ' pp';
+
+        // INITIALIZATION
+        window.onload = function() {
+            initTabKeyboardNavigation();
+            renderValidations();
+            renderRawTable();
+            renderNivel1();
+            renderNivel2();
+            renderSimuladorTable();
+            runSimulation();
+            drawCanvasNivel1();
+            drawCanvasNivel2();
+        };
+
+        window.addEventListener('resize', function() {
+            drawCanvasNivel1();
+            drawCanvasNivel2();
+        });
+
+        // SOPORTE DE TECLADO FLECHA IZQUIERDA / DERECHA EN TABLIST
+        function initTabKeyboardNavigation() {
+            const tablist = document.getElementById('main-tablist');
+            if (!tablist) return;
+            tablist.addEventListener('keydown', function(event) {
+                if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+                const currentIndex = tabs.indexOf(document.activeElement);
+                if (currentIndex === -1) return;
+                event.preventDefault();
+                const nextIndex = event.key === 'ArrowRight'
+                    ? (currentIndex + 1) % tabs.length
+                    : (currentIndex - 1 + tabs.length) % tabs.length;
+                tabs[nextIndex].focus();
+                switchTab(TAB_ORDER[nextIndex]);
+            });
+        }
+
+        // TAB NAVIGATION LOGIC
+        function switchTab(tabId) {
+            const tabs = ['sintesis', 'nivel1', 'nivel2', 'simulador', 'macro', 'metodo', 'hallazgos'];
+            tabs.forEach(t => {
+                document.getElementById('sec-' + t).classList.add('hidden');
+                const btn = document.getElementById('tab-' + t);
+                btn.classList.remove('tab-active');
+                btn.setAttribute('aria-selected', 'false');
+            });
+            document.getElementById('sec-' + tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.classList.add('tab-active');
+            activeBtn.setAttribute('aria-selected', 'true');
+
+            drawCanvasNivel1();
+            drawCanvasNivel2();
+        }
+
+        // VALIDACIONES V1 - V5 VERIFICADAS SOBRE DATASET
+        function renderValidations() {
+            const totalPagos = DATASET.reduce((acc, r) => acc + r.sum, 0);
+            const totalTx = DATASET.reduce((acc, r) => acc + r.count, 0);
+            const cap10Pagos = DATASET.filter(r => r.capitulo === 10).reduce((acc, r) => acc + r.sum, 0);
+            const cap10Count = DATASET.filter(r => r.capitulo === 10).reduce((acc, r) => acc + r.count, 0);
+            const uniqueCaps = new Set(DATASET.map(r => r.capitulo));
+            const uniqueKeys = new Set(DATASET.map(r => `${r.partida}-${r.capitulo}-${r.area}`));
+            const hasEmpty = DATASET.some(r => r.partida == null || r.capitulo == null || r.area == null || !r.nombre_partida || !r.nombre_capitulo || !r.nombre_area || isNaN(r.count) || isNaN(r.sum));
+            const totalLeyPesos = Object.values(LEY_CAPITULOS).reduce((acc, l) => acc + l.ley_miles * 1000, 0);
+            const { aggregated } = getNivel1Aggregated();
+            const sumPart = aggregated.reduce((acc, c) => acc + c.partPct, 0);
+
+            const items = [
+                { code: "V1", title: "Suma Áreas vs. Cap. 10", status: cap10Pagos === 355016671305 && cap10Count === 6830 ? "OK" : "REVISAR", desc: `5 áreas suman ${fmtCLP.format(cap10Pagos)} y ${fmtNum.format(cap10Count)} tx.` },
+                { code: "V2", title: "Capítulos y Claves", status: uniqueCaps.size === 7 && uniqueKeys.size === DATASET.length ? "OK" : "REVISAR", desc: `${uniqueCaps.size} capítulos y ${uniqueKeys.size} combinaciones únicas partida-capítulo-área.` },
+                { code: "V3", title: "Vacíos y Duplicados", status: !hasEmpty && uniqueKeys.size === DATASET.length ? "OK" : "REVISAR", desc: `0 nulos/vacíos y 0 filas duplicadas en los ${DATASET.length} registros.` },
+                { code: "V4", title: "Unidades (CSV vs. Ley)", status: totalLeyPesos === 722959376000 && totalPagos === 933939043832 ? "OK" : "REVISAR", desc: `CSV en pesos (${fmtCLP.format(totalPagos)}); Ley en miles × 1.000 (${fmtCLP.format(totalLeyPesos)}).` },
+                { code: "V5", title: "Participaciones", status: Math.abs(sumPart - 100) < 0.05 ? "OK" : "REVISAR", desc: `Participaciones suman ${fmtPct(sumPart)} con redondeo a 2 decimales.` }
+            ];
+
+            document.getElementById('validations-grid').innerHTML = items.map(v => `
+                <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs space-y-1">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-ucn-blue">${v.code}: ${v.title}</span>
+                        <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">${v.status}</span>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed">${v.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        // 1. RENDER RAW TABLE (DATOS & METODO)
+        function renderRawTable() {
+            const tbody = document.getElementById('raw-table-body');
+            tbody.innerHTML = DATASET.map(row => `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-3">${row.partida}</td>
+                    <td class="p-3">${row.capitulo}</td>
+                    <td class="p-3">${row.area}</td>
+                    <td class="p-3">${row.nombre_partida}</td>
+                    <td class="p-3">${row.nombre_capitulo}</td>
+                    <td class="p-3">${row.nombre_area}</td>
+                    <td class="p-3 text-right">${fmtNum.format(row.count)}</td>
+                    <td class="p-3 text-right font-semibold">${fmtCLP.format(row.sum)}</td>
+                </tr>
+            `).join('');
+        }
+
+        function filterDatasetTable() {
+            const query = document.getElementById('table-search').value.toLowerCase().trim();
+            const rows = document.querySelectorAll('#raw-table-body tr');
+            let visibleCount = 0;
+            rows.forEach(r => {
+                const match = r.innerText.toLowerCase().includes(query);
+                r.style.display = match ? '' : 'none';
+                if (match) visibleCount++;
+            });
+            document.getElementById('raw-empty-notice').classList.toggle('hidden', visibleCount > 0);
+        }
+
+        function downloadCleanCSV() {
+            const blob = new Blob([RAW_CSV_TEXT], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.setAttribute("href", url);
+            link.setAttribute("download", "pagos_depurado_ministerio_interior_2026.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        function downloadOriginalCSV() {
+            const blob = new Blob([RAW_ORIGINAL_CSV_TEXT], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.setAttribute("href", url);
+            link.setAttribute("download", "pagos_original_respaldo_partida_05_2026.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        // 2. NIVEL 1 (TODOS LOS CAPITULOS)
+        function getNivel1Aggregated() {
+            const capsMap = {};
+            let totalPagosGlobal = 0;
+            let totalTxGlobal = 0;
+
+            DATASET.forEach(r => {
+                if (!capsMap[r.capitulo]) {
+                    capsMap[r.capitulo] = {
+                        capitulo: r.capitulo,
+                        nombre: LEY_CAPITULOS[r.capitulo] ? LEY_CAPITULOS[r.capitulo].nombre : r.nombre_capitulo,
+                        pagos: 0,
+                        count: 0
+                    };
+                }
+                capsMap[r.capitulo].pagos += r.sum;
+                capsMap[r.capitulo].count += r.count;
+                totalPagosGlobal += r.sum;
+                totalTxGlobal += r.count;
+            });
+
+            const sortedByPagos = Object.values(capsMap).sort((a, b) => b.pagos - a.pagos);
+            let acum = 0;
+            const withMetrics = sortedByPagos.map(c => {
+                const leyMiles = LEY_CAPITULOS[c.capitulo] ? LEY_CAPITULOS[c.capitulo].ley_miles : 0;
+                const leyPesos = leyMiles * 1000;
+                const tasa = leyPesos > 0 ? (c.pagos / leyPesos) * 100 : 0;
+                const partPct = (c.pagos / totalPagosGlobal) * 100;
+                acum += partPct;
+                return {
+                    ...c,
+                    promedio: c.count > 0 ? c.pagos / c.count : 0,
+                    partPct,
+                    acumPct: acum,
+                    leyMiles,
+                    leyPesos,
+                    tasaEjecucion: tasa,
+                    dif75: tasa - 75.0,
+                    pag: LEY_CAPITULOS[c.capitulo] ? LEY_CAPITULOS[c.capitulo].pag : 110
+                };
+            });
+
+            return { aggregated: withMetrics, totalPagosGlobal, totalTxGlobal };
+        }
+
+        function resetNivel1Filters() {
+            document.getElementById('n1-search').value = '';
+            document.getElementById('n1-cap-filter').value = 'ALL';
+            document.getElementById('n1-sort').value = 'pagos_desc';
+            selectedCapN1 = null;
+            document.getElementById('n1-selected-info').textContent = 'Haz clic en una fila para destacar el capítulo en el gráfico.';
+            renderNivel1();
+        }
+
+        function selectCapN1(cap) {
+            selectedCapN1 = selectedCapN1 === cap ? null : cap;
+            const infoEl = document.getElementById('n1-selected-info');
+            if (selectedCapN1 !== null) {
+                const found = getNivel1Aggregated().aggregated.find(c => c.capitulo === selectedCapN1);
+                infoEl.textContent = `Capítulo destacado: Cap. ${found.capitulo} — ${found.nombre} (${fmtCLP.format(found.pagos)} | ${fmtPct(found.partPct)}). Haz clic de nuevo para limpiar.`;
+            } else {
+                infoEl.textContent = 'Haz clic en una fila para destacar el capítulo en el gráfico.';
+            }
+            renderNivel1();
+        }
+
+        function renderNivel1() {
+            const { aggregated, totalPagosGlobal, totalTxGlobal } = getNivel1Aggregated();
+            const search = (document.getElementById('n1-search')?.value || '').toLowerCase().trim();
+            const capFilter = document.getElementById('n1-cap-filter')?.value || 'ALL';
+            const sortBy = document.getElementById('n1-sort')?.value || 'pagos_desc';
+
+            let filtered = aggregated.filter(c => {
+                const matchCap = capFilter === 'ALL' || String(c.capitulo) === capFilter;
+                const matchText = !search || String(c.capitulo).includes(search) || c.nombre.toLowerCase().includes(search);
+                return matchCap && matchText;
+            });
+
+            filtered.sort((a, b) => {
+                if (sortBy === 'pagos_asc') return a.pagos - b.pagos;
+                if (sortBy === 'count_desc') return b.count - a.count;
+                if (sortBy === 'part_desc') return b.partPct - a.partPct;
+                if (sortBy === 'prom_desc') return b.promedio - a.promedio;
+                if (sortBy === 'cap_asc') return a.capitulo - b.capitulo;
+                return b.pagos - a.pagos;
+            });
+
+            const tbody = document.getElementById('nivel1-table-body');
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-amber-900 bg-amber-50">No hay capítulos que coincidan con el filtro seleccionado.</td></tr>`;
+            } else {
+                tbody.innerHTML = filtered.map(c => {
+                    const isSel = selectedCapN1 === c.capitulo;
+                    return `
+                    <tr onclick="selectCapN1(${c.capitulo})" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCapN1(${c.capitulo});}" class="cursor-pointer transition-colors ${isSel ? 'bg-amber-50 ring-1 ring-inset ring-amber-400' : 'hover:bg-slate-50'}">
+                        <td class="p-3 font-mono">${c.capitulo}</td>
+                        <td class="p-3 font-semibold text-slate-800">${c.nombre}</td>
+                        <td class="p-3 text-right font-mono font-bold text-ucn-blue">${fmtCLP.format(c.pagos)}</td>
+                        <td class="p-3 text-right font-mono">${fmtNum.format(c.count)}</td>
+                        <td class="p-3 text-right font-mono">${fmtCLP.format(c.promedio)}</td>
+                        <td class="p-3 text-right font-mono font-semibold">${fmtPct(c.partPct)}</td>
+                        <td class="p-3 text-right font-mono text-slate-600">${fmtPct(c.acumPct)}</td>
+                    </tr>`;
+                }).join('');
+            }
+
+            const foot = document.getElementById('nivel1-table-foot');
+            foot.innerHTML = `
+                <tr>
+                    <td class="p-3" colspan="2">TOTAL MINISTERIO DEL INTERIOR (UNIVERSO 7 CAPÍTULOS)</td>
+                    <td class="p-3 text-right font-mono text-ucn-blue">${fmtCLP.format(totalPagosGlobal)}</td>
+                    <td class="p-3 text-right font-mono">${fmtNum.format(totalTxGlobal)}</td>
+                    <td class="p-3 text-right font-mono">${fmtCLP.format(totalPagosGlobal / totalTxGlobal)}</td>
+                    <td class="p-3 text-right font-mono">100,00%</td>
+                    <td class="p-3 text-right font-mono">100,00%</td>
+                </tr>
+            `;
+
+            drawCanvasNivel1();
+        }
+
+        function drawCanvasNivel1() {
+            const canvas = document.getElementById('canvasNivel1');
+            if (!canvas || canvas.offsetParent === null) return;
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+
+            const { aggregated } = getNivel1Aggregated();
+            const w = rect.width;
+            const h = rect.height;
+            const pad = { top: 24, right: 44, bottom: 42, left: 54 };
+            const plotW = w - pad.left - pad.right;
+            const plotH = h - pad.top - pad.bottom;
+
+            ctx.clearRect(0, 0, w, h);
+
+            const maxVal = Math.max(...aggregated.map(c => c.pagos));
+            const stepX = plotW / aggregated.length;
+            const barW = Math.min(42, stepX * 0.58);
+
+            // Ejes y línea de 80%
+            ctx.strokeStyle = '#CBD5E1';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(pad.left, pad.top);
+            ctx.lineTo(pad.left, pad.top + plotH);
+            ctx.lineTo(pad.left + plotW, pad.top + plotH);
+            ctx.stroke();
+
+            const y80 = pad.top + plotH * (1 - 0.80);
+            ctx.save();
+            ctx.setLineDash([5, 4]);
+            ctx.strokeStyle = '#059669';
+            ctx.beginPath();
+            ctx.moveTo(pad.left, y80);
+            ctx.lineTo(pad.left + plotW, y80);
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.fillStyle = '#059669';
+            ctx.font = 'bold 10px Inter, sans-serif';
+            ctx.fillText('80%', pad.left + plotW + 6, y80 + 3);
+
+            // Barras y etiquetas
+            const linePoints = [];
+            aggregated.forEach((c, idx) => {
+                const cx = pad.left + stepX * (idx + 0.5);
+                const barH = (c.pagos / maxVal) * plotH;
+                const bx = cx - barW / 2;
+                const by = pad.top + plotH - barH;
+
+                ctx.fillStyle = selectedCapN1 === c.capitulo ? '#EAAA00' : '#003A70';
+                ctx.fillRect(bx, by, barW, barH);
+
+                ctx.fillStyle = '#334155';
+                ctx.font = '600 10px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(`Cap ${c.capitulo}`, cx, pad.top + plotH + 16);
+                ctx.fillText(fmtPct(c.partPct), cx, pad.top + plotH + 30);
+
+                const py = pad.top + plotH * (1 - c.acumPct / 100);
+                linePoints.push({ x: cx, y: py });
+            });
+
+            // Línea acumulada
+            ctx.strokeStyle = '#059669';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            linePoints.forEach((pt, i) => {
+                if (i === 0) ctx.moveTo(pt.x, pt.y);
+                else ctx.lineTo(pt.x, pt.y);
+            });
+            ctx.stroke();
+
+            linePoints.forEach(pt => {
+                ctx.fillStyle = '#059669';
+                ctx.beginPath();
+                ctx.arc(pt.x, pt.y, 3.5, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            ctx.fillStyle = '#64748B';
+            ctx.font = '10px Inter, sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText('$' + Math.round(maxVal / 1e9) + 'B', pad.left - 6, pad.top + 8);
+            ctx.fillText('$0', pad.left - 6, pad.top + plotH);
+        }
+
+        // 3. NIVEL 2 (CAPITULO 10 - 5 AREAS)
+        function resetNivel2Filters() {
+            document.getElementById('n2-search').value = '';
+            document.getElementById('n2-sort').value = 'pagos_desc';
+            renderNivel2();
+        }
+
+        function renderNivel2() {
+            const areasCap10 = DATASET.filter(r => r.capitulo === 10);
+            const totalPagos10 = areasCap10.reduce((acc, a) => acc + a.sum, 0);
+            const totalCount10 = areasCap10.reduce((acc, a) => acc + a.count, 0);
+
+            const search = (document.getElementById('n2-search')?.value || '').toLowerCase().trim();
+            const sortBy = document.getElementById('n2-sort')?.value || 'pagos_desc';
+
+            let rows = areasCap10.map(a => ({
+                ...a,
+                promedio: a.count > 0 ? a.sum / a.count : 0,
+                partPct: (a.sum / totalPagos10) * 100
+            })).filter(a => !search || a.nombre_area.toLowerCase().includes(search) || String(a.area).includes(search));
+
+            rows.sort((a, b) => {
+                if (sortBy === 'part_desc') return b.partPct - a.partPct;
+                if (sortBy === 'prom_desc') return b.promedio - a.promedio;
+                if (sortBy === 'count_desc') return b.count - a.count;
+                return b.sum - a.sum;
+            });
+
+            const tbody = document.getElementById('nivel2-table-body');
+            if (rows.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-amber-900 bg-amber-50">No hay áreas del Capítulo 10 que coincidan con el filtro.</td></tr>`;
+            } else {
+                tbody.innerHTML = rows.map(a => `
+                    <tr class="hover:bg-slate-50">
+                        <td class="p-3 font-mono">${a.area}</td>
+                        <td class="p-3 font-semibold text-slate-800">${a.nombre_area}</td>
+                        <td class="p-3 text-right font-mono font-bold text-slate-900">${fmtCLP.format(a.sum)}</td>
+                        <td class="p-3 text-right font-mono">${fmtNum.format(a.count)}</td>
+                        <td class="p-3 text-right font-mono">${fmtCLP.format(a.promedio)}</td>
+                        <td class="p-3 text-right font-mono font-bold text-ucn-blue">${fmtPct(a.partPct)}</td>
+                    </tr>
+                `).join('');
+            }
+
+            document.getElementById('nivel2-table-foot').innerHTML = `
+                <tr>
+                    <td class="p-3" colspan="2">TOTAL CAPÍTULO 10 (SUBSECRETARÍA DEL INTERIOR)</td>
+                    <td class="p-3 text-right font-mono">${fmtCLP.format(totalPagos10)}</td>
+                    <td class="p-3 text-right font-mono">${fmtNum.format(totalCount10)}</td>
+                    <td class="p-3 text-right font-mono">${fmtCLP.format(totalPagos10 / totalCount10)}</td>
+                    <td class="p-3 text-right font-mono text-ucn-blue">100,00%</td>
+                </tr>
+            `;
+
+            drawCanvasNivel2();
+        }
+
+        function drawCanvasNivel2() {
+            const canvas = document.getElementById('canvasNivel2');
+            if (!canvas || canvas.offsetParent === null) return;
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+
+            const areas = DATASET.filter(r => r.capitulo === 10).sort((a, b) => b.sum - a.sum);
+            const total = areas.reduce((acc, a) => acc + a.sum, 0);
+            const colors = ['#003A70', '#EAAA00', '#0284C7', '#059669', '#64748B'];
+
+            const w = rect.width;
+            const h = rect.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const cx = Math.min(130, w * 0.28);
+            const cy = h / 2;
+            const r = Math.min(82, Math.min(cx - 16, h * 0.36));
+
+            let startAngle = -Math.PI / 2;
+            areas.forEach((a, i) => {
+                const slice = (a.sum / total) * Math.PI * 2;
+                ctx.fillStyle = colors[i % colors.length];
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, r, startAngle, startAngle + slice);
+                ctx.closePath();
+                ctx.fill();
+                startAngle += slice;
+            });
+
+            ctx.fillStyle = '#F8FAFC';
+            ctx.beginPath();
+            ctx.arc(cx, cy, r * 0.52, 0, Math.PI * 2);
+            ctx.fill();
+
+            const legendX = cx + r + 22;
+            const startY = 26;
+            areas.forEach((a, i) => {
+                const pct = (a.sum / total) * 100;
+                const ly = startY + i * 44;
+                ctx.fillStyle = colors[i % colors.length];
+                ctx.fillRect(legendX, ly, 12, 12);
+
+                ctx.fillStyle = '#0F172A';
+                ctx.font = 'bold 11px Inter, sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText(`Área ${a.area} (${fmtPct(pct)})`, legendX + 18, ly + 10);
+
+                ctx.fillStyle = '#475569';
+                ctx.font = '10px Inter, sans-serif';
+                const shortName = a.nombre_area.length > 36 ? a.nombre_area.slice(0, 34) + '…' : a.nombre_area;
+                ctx.fillText(shortName, legendX + 18, ly + 23);
+            });
+        }
+
+        // 4. CONTRASTACION LEGAL & SIMULADOR
+        function renderSimuladorTable() {
+            const { aggregated, totalPagosGlobal } = getNivel1Aggregated();
+            const totalLeyMiles = Object.values(LEY_CAPITULOS).reduce((acc, l) => acc + l.ley_miles, 0);
+            const totalLeyPesos = totalLeyMiles * 1000;
+            const tasaGlobal = (totalPagosGlobal / totalLeyPesos) * 100;
+
+            document.getElementById('sim-table-body').innerHTML = aggregated.map(c => `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-3 font-mono">${c.capitulo}</td>
+                    <td class="p-3 font-semibold text-slate-800">${c.nombre}</td>
+                    <td class="p-3 text-right font-mono font-bold text-ucn-blue">${fmtCLP.format(c.pagos)}</td>
+                    <td class="p-3 text-right font-mono">${fmtNum.format(c.leyMiles)}</td>
+                    <td class="p-3 text-right font-mono">${fmtCLP.format(c.leyPesos)}</td>
+                    <td class="p-3 text-right font-mono font-bold ${c.tasaEjecucion >= 75 ? 'text-emerald-600' : 'text-amber-700'}">${fmtPct(c.tasaEjecucion)}</td>
+                    <td class="p-3 text-right font-mono ${c.dif75 >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${fmtPP(c.dif75)}</td>
+                    <td class="p-3 text-center text-slate-600 font-mono">pág. ${c.pag}</td>
+                </tr>
+            `).join('');
+
+            document.getElementById('sim-table-foot').innerHTML = `
+                <tr>
+                    <td class="p-3" colspan="2">TOTAL PARTIDA 05 (MINISTERIO DEL INTERIOR)</td>
+                    <td class="p-3 text-right font-mono text-ucn-blue">${fmtCLP.format(totalPagosGlobal)}</td>
+                    <td class="p-3 text-right font-mono">${fmtNum.format(totalLeyMiles)}</td>
+                    <td class="p-3 text-right font-mono">${fmtCLP.format(totalLeyPesos)}</td>
+                    <td class="p-3 text-right font-mono text-emerald-600">${fmtPct(tasaGlobal)}</td>
+                    <td class="p-3 text-right font-mono text-emerald-600">${fmtPP(tasaGlobal - 75)}</td>
+                    <td class="p-3 text-center font-mono">pág. 110</td>
+                </tr>
+            `;
+        }
+
+        function runSimulation() {
+            const capSel = document.getElementById('sim-select-cap').value;
+            const metaPct = parseFloat(document.getElementById('sim-slider').value);
+            document.getElementById('sim-slider-val').innerText = fmtPct(metaPct);
+
+            const { aggregated, totalPagosGlobal } = getNivel1Aggregated();
+            let leyBase = 0;
+            let pagosReales = 0;
+
+            if (capSel === 'TOTAL') {
+                pagosReales = totalPagosGlobal;
+                leyBase = Object.values(LEY_CAPITULOS).reduce((acc, l) => acc + l.ley_miles * 1000, 0);
+            } else {
+                const capNum = parseInt(capSel, 10);
+                const found = aggregated.find(c => c.capitulo === capNum);
+                if (found) {
+                    pagosReales = found.pagos;
+                    leyBase = found.leyPesos;
+                }
+            }
+
+            const montoObjetivo = leyBase * (metaPct / 100);
+            const diferencia = pagosReales - montoObjetivo;
+            const tasaActual = leyBase > 0 ? (pagosReales / leyBase) * 100 : 0;
+
+            document.getElementById('sim-target-amount').innerText = fmtCLP.format(montoObjetivo);
+            document.getElementById('sim-target-subtext').innerText = `${fmtCLP.format(leyBase)} × ${fmtPct(metaPct)}`;
+            document.getElementById('sim-actual-amount').innerText = fmtCLP.format(pagosReales);
+            document.getElementById('sim-actual-rate').innerText = `Tasa actual sobre ley: ${fmtPct(tasaActual)}`;
+
+            const diffEl = document.getElementById('sim-diff-amount');
+            const statusEl = document.getElementById('sim-diff-status');
+
+            diffEl.innerText = fmtCLP.format(Math.abs(diferencia));
+            if (diferencia >= 0) {
+                diffEl.className = "text-lg font-bold mt-1 font-heading text-amber-300";
+                statusEl.innerText = `Pagos superan la meta en ${fmtCLP.format(diferencia)}`;
+                statusEl.className = "text-[11px] font-semibold mt-1 text-amber-300";
+            } else {
+                diffEl.className = "text-lg font-bold mt-1 font-heading text-emerald-300";
+                statusEl.innerText = `Brecha por debajo de la meta: ${fmtCLP.format(Math.abs(diferencia))}`;
+                statusEl.className = "text-[11px] font-semibold mt-1 text-emerald-300";
+            }
+        }
+
+        function resetSimulador() {
+            document.getElementById('sim-select-cap').value = 'TOTAL';
+            document.getElementById('sim-slider').value = 75;
+            runSimulation();
+        }
+    </script>
+</body>
+</html>
